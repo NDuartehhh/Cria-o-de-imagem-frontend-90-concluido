@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Image Generation Studio</title>
+    <style>
+      /* --- Reset & Global Styles --- */
+      :root {
+        --bg-primary: #18181C;
+        --bg-secondary: #0F0F12;
+        --bg-tertiary: #1F1F24;
+        --bg-hover: #2a2a31;
+        --border-color: rgba(128, 128, 128, 0.3);
+        --text-primary: #D1D5DB;
+        --text-secondary: #9CA3AF;
+        --text-white: #FFFFFF;
+        --purple-accent: #9333EA;
+        --purple-text: #C084FC;
+        --purple-border: #8B5CF6;
+        --gradient-from: #C084FC;
+        --gradient-to: #EC4899;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-primary);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--text-primary);
+        overflow: hidden;
+      }
+
+      /* --- Custom Scrollbar for Sidebar --- */
+      .sidebar::-webkit-scrollbar { width: 6px; }
+      .sidebar::-webkit-scrollbar-track { background: #202026; }
+      .sidebar::-webkit-scrollbar-thumb { background: #4a4a52; border-radius: 3px; }
+      .sidebar::-webkit-scrollbar-thumb:hover { background: #5a5a62; }
+      .main-content::-webkit-scrollbar { width: 8px; }
+      .main-content::-webkit-scrollbar-track { background: #202026; }
+      .main-content::-webkit-scrollbar-thumb { background: #4a4a52; border-radius: 4px; }
+      .main-content::-webkit-scrollbar-thumb:hover { background: #5a5a62; }
+      
+      /* --- Main Layout --- */
+      .app-container { display: flex; flex-direction: column; height: 100vh; }
+      .main-layout { display: flex; flex-grow: 1; overflow: hidden; }
+
+      /* --- Header --- */
+      .header {
+        background-color: var(--bg-primary);
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.875rem;
+        flex-shrink: 0;
+        height: 65px;
+      }
+      .header-section { display: flex; align-items: center; gap: 1rem; }
+      .header .logo-container { display: flex; align-items: center; gap: 0.5rem; }
+      .header .logo-container h1 { font-size: 1.125rem; font-weight: bold; color: var(--text-white); }
+      .header .logo-container span { font-weight: 300; }
+      .header .credits-container { display: flex; align-items: center; gap: 0.5rem; background-color: rgba(42, 42, 49, 0.5); padding: 0.25rem 0.75rem; border-radius: 0.5rem; }
+      .header .credits-container .credits-amount { color: #FBBF24; font-weight: bold; }
+      .upgrade-button { background-image: linear-gradient(to right, var(--gradient-from), var(--gradient-to)); color: var(--text-white); font-weight: 600; padding: 0.4rem 1rem; border-radius: 0.5rem; border: none; cursor: pointer; transition: opacity 0.2s; white-space: nowrap; }
+      .upgrade-button:hover { opacity: 0.9; }
+
+      /* --- Toggle Switch --- */
+      .toggle-label { display: flex; align-items: center; cursor: pointer; gap: 0.5rem; }
+      .toggle-switch { position: relative; display: inline-block; width: 40px; height: 24px; }
+      .toggle-switch input { opacity: 0; width: 0; height: 0; }
+      .toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #4B5563; transition: .4s; border-radius: 34px; }
+      .toggle-slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+      input:checked + .toggle-slider { background-color: var(--purple-border); }
+      input:checked + .toggle-slider:before { transform: translateX(16px); }
+
+      /* --- Sidebar --- */
+      .sidebar { width: 320px; background-color: var(--bg-secondary); padding: 1rem; display: flex; flex-direction: column; gap: 1.5rem; border-right: 1px solid var(--border-color); overflow-y: auto; font-size: 0.875rem; color: var(--text-primary); flex-shrink: 0; height: calc(100vh - 65px); }
+      .sidebar-section { display: flex; flex-direction: column; gap: 0.75rem; }
+      .sidebar-section-title { display: flex; align-items: center; gap: 0.375rem; font-weight: 600; color: var(--text-primary); }
+      .model-selector { position: relative; border-radius: 0.5rem; padding: 0.75rem; border: 1px solid var(--border-color); background-size: cover; background-position: center; color: var(--text-white); background-image: linear-gradient(rgba(15, 15, 18, 0.8), rgba(15, 15, 18, 0.8)), url(''); }
+      .model-selector .model-label { font-size: 0.75rem; color: var(--purple-text); font-weight: 600; }
+      .model-selector .model-name { display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+      .option-dropdown { background-color: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.5rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+      .option-dropdown .option-details { display: flex; align-items: center; gap: 0.75rem; }
+      .option-dropdown .option-label { font-size: 0.75rem; color: var(--text-secondary); }
+      .option-dropdown .option-value { font-weight: 600; color: var(--text-white); }
+      
+      .button-group { display: grid; gap: 0.5rem; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-5 { display: flex; gap: 0.5rem; }
+      .grid-5 .selectable-button { flex: 1; }
+      .grid-5 .dropdown-button { width: 42px; height: 42px; background-color: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+      .grid-5 .dropdown-button:hover { background-color: var(--bg-hover); }
+
+      .selectable-button { width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.5rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600; transition: all 0.2s; border: 2px solid var(--border-color); background-color: var(--bg-tertiary); color: var(--text-primary); cursor: pointer; }
+      .selectable-button:hover { border-color: #6B7280; }
+      .selectable-button.active { border-color: var(--purple-border); color: var(--purple-text); background-color: rgba(139, 92, 246, 0.1); }
+      
+      .dimension-button { flex-direction: column; height: 56px; gap: 0.25rem; color: var(--text-secondary); }
+      .dimension-button.active { color: var(--purple-text); }
+      
+      .size-button { flex-direction: column; padding: 0.5rem; text-align: center; }
+      .size-button .size-label { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; justify-content: center; gap: 0.25rem; }
+      .size-button .size-dimensions { font-size: 0.75rem; color: var(--text-secondary); }
+      
+      .private-mode { display: flex; align-items: center; justify-content: space-between; }
+      .private-mode-label { display: flex; align-items: center; gap: 0.5rem; }
+      
+      .collapsible-section { border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+      .collapsible-header { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; font-weight: 600; color: var(--text-primary); background: none; border: none; cursor: pointer; font-size: 0.875rem; }
+      .collapsible-header .chevron { transition: transform 0.2s; }
+      .collapsible-header.open .chevron { transform: rotate(180deg); }
+      .collapsible-content { display: none; padding-bottom: 0.75rem; font-size: 0.875rem; color: var(--text-secondary); }
+      .collapsible-content.open { display: block; }
+      
+      .reset-button-container { padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
+      .reset-button { width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background-color: var(--bg-tertiary); padding: 0.5rem; border-radius: 0.5rem; transition: background-color 0.2s; border: 1px solid var(--border-color); color: var(--text-primary); cursor: pointer; }
+      .reset-button:hover { background-color: #374151; }
+      
+      /* --- Main Content --- */
+      .main-content { flex-grow: 1; padding: 1.5rem; background-color: var(--bg-primary); overflow-y: auto; height: calc(100vh - 65px); }
+      .main-content-inner { max-width: 1280px; margin: 0 auto; }
+      
+      .prompt-form { display: flex; align-items: center; background-color: #202026; border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.5rem; margin-bottom: 1rem; }
+      .prompt-form input { flex-grow: 1; background: transparent; border: none; outline: none; color: var(--text-white); font-size: 1rem; margin: 0 0.5rem; }
+      .generate-button { display: flex; align-items: center; gap: 0.5rem; background-color: var(--purple-accent); color: var(--text-white); font-weight: 600; padding: 0.5rem 1rem; border-radius: 0.5rem; border: none; cursor: pointer; transition: background-color 0.2s; white-space: nowrap; }
+      .generate-button:hover { background-color: #7e22ce; }
+      .generate-button .cost { background-color: #581c87; font-size: 0.75rem; padding: 0.125rem 0.5rem; border-radius: 0.25rem; }
+      
+      .content-controls { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+      .tabs { display: flex; align-items: center; gap: 0.25rem; }
+      .tab-button { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); background: none; border: none; cursor: pointer; }
+      .tab-button.active { background-color: var(--bg-hover); color: var(--text-white); }
+      
+      .promo-banner { background-image: linear-gradient(to right, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2)); border: 1px solid rgba(168, 85, 247, 0.5); color: var(--text-white); padding: 0.75rem; border-radius: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+      .promo-banner-text { display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; }
+      .promo-banner-text .icon { font-size: 1.25rem; }
+      
+      .date-header { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem; }
+      
+      .image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+      .image-card { position: relative; border-radius: 0.5rem; overflow: hidden; cursor: pointer; aspect-ratio: 1/1; }
+      .image-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
+      .image-card:hover img { transform: scale(1.05); }
+      .image-card .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%); opacity: 0; transition: opacity 0.2s; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; }
+      .image-card:hover .overlay { opacity: 1; }
+      .image-card .prompt-text { color: var(--text-white); font-size: 0.875rem; line-height: 1.4; }
+      .image-card .details { font-size: 0.75rem; color: #ccc; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
+      .image-card .detail-item { display: flex; align-items: center; gap: 0.5rem; }
+      .image-card .more-button { position: absolute; top: 0.5rem; right: 0.5rem; color: var(--text-white); background-color: rgba(0,0,0,0.4); border-radius: 50%; padding: 0.25rem; display: none; }
+      .image-card:hover .more-button { display: block; }
+
+      .fab-button { position: fixed; bottom: 1.5rem; right: 1.5rem; background-color: var(--purple-accent); padding: 1rem; border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,0.4); transition: background-color 0.2s; border: none; cursor: pointer; }
+      .fab-button:hover { background-color: #7e22ce; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0"
+  }
+}
+</script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-section">
+                <button style="background:none; border:none; color: var(--text-secondary); cursor: pointer;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                </button>
+                <div class="logo-container">
+                    <svg width="24" height="24" viewBox="0 0 100 100" class="text-purple-500" fill="#a855f7"><path d="M 50,5 L 95,27 L 95,73 L 50,95 L 5,73 L 5,27 Z M 50,15 L 15,32 L 15,68 L 50,85 L 85,68 L 85,32 Z"></path><path d="M 50,25 L 78,41 L 50,57 L 22,41 Z"></path><path d="M 50,62 L 78,78 L 50,94 L 22,78 Z"></path></svg>
+                    <h1>Leonardo<span>.Ai</span></h1>
+                </div>
+            </div>
+            
+            <div class="header-section">
+                <h2 style="color: var(--text-white); font-weight: 600;">AI Creation</h2>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: var(--text-secondary);"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.546-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <div class="credits-container">
+                    <span class="credits-amount">150</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="#a855f7"><path d="M5.174 2.16C6.278.93 8.041 0 10 0s3.722.93 4.826 2.16c1.104 1.23.974 3.29-.303 4.568l-3.32 3.32a1.5 1.5 0 01-2.12 0l-3.32-3.32C4.2 5.45 4.07 3.39 5.174 2.16zM10 12.5a1.5 1.5 0 00-1.07.438L4.43 17.437a1.5 1.5 0 002.122 2.122L10 16.06l3.448 3.499a1.5 1.5 0 002.122-2.122l-4.5-4.5A1.5 1.5 0 0010 12.5z"></path></svg>
+                </div>
+                <button class="upgrade-button">Upgrade</button>
+            </div>
+      
+            <div class="header-section">
+                <span>Legacy Mode</span>
+                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: var(--text-secondary);"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.546-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <div class="model-selector">
+                    <div class="model-label">Model</div>
+                    <div class="model-name">
+                        <span>Lucid Origin</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </div>
+                </div>
+
+                <div class="option-dropdown">
+                    <div class="option-details">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" style="color:var(--text-secondary)"><path d="M10 3.5a1.5 1.5 0 013 0V0a1.5 1.5 0 01-3 0v3.5zM3.5 10a1.5 1.5 0 010-3H0a1.5 1.5 0 010 3h3.5zM10 16.5a1.5 1.5 0 01-3 0V20a1.5 1.5 0 013 0v-3.5zM16.5 10a1.5 1.5 0 010 3H20a1.5 1.5 0 010-3h-3.5zM10 6a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                        <div>
+                            <div class="option-label">Prompt Enhance</div>
+                            <div class="option-value">Auto</div>
+                        </div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                </div>
+                
+                <div class="option-dropdown">
+                    <div class="option-details">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" style="color:var(--text-secondary)"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.898.9a1 1 0 00-.002 1.414l.002.002a1 1 0 001.412-.002l.899-.899.442.442a1 1 0 001.414 0l.442-.442.898.898a1 1 0 001.414-1.414l-.898-.898 1.358-5.43a1.002 1.002 0 00-1.928-.516L9 6.538 6.695 3.26A1 1 0 005.776 3H3V1z"></path><path d="M14 6a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1zM14 10a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1zM14 14a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1z"></path></svg>
+                        <div>
+                            <div class="option-label">Style</div>
+                            <div class="option-value">Dynamic</div>
+                        </div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Generation Mode <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: var(--text-secondary);"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                    <div class="button-group grid-2">
+                        <button class="selectable-button active">Fast</button>
+                        <button class="selectable-button">Ultra <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#C084FC;stop-opacity:1"></stop><stop offset="100%" style="stop-color:#EC4899;stop-opacity:1"></stop></linearGradient></defs><path fill-rule="evenodd" d="M5.174 2.16C6.278.93 8.041 0 10 0s3.722.93 4.826 2.16c1.104 1.23.974 3.29-.303 4.568l-3.32 3.32a1.5 1.5 0 01-2.12 0l-3.32-3.32C4.2 5.45 4.07 3.39 5.174 2.16zM10 12.5a1.5 1.5 0 00-1.07.438L4.43 17.437a1.5 1.5 0 002.122 2.122L10 16.06l3.448 3.499a1.5 1.5 0 002.122-2.122l-4.5-4.5A1.5 1.5 0 0010 12.5z" clip-rule="evenodd" fill="url(#grad)"></path></svg></button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                     <div class="sidebar-section-title">Image Dimensions <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: var(--text-secondary);"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                     <div class="button-group grid-4">
+                        <button class="selectable-button dimension-button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="4" width="10" height="16" rx="1" stroke="currentColor" stroke-width="2"></rect></svg>2:3</button>
+                        <button class="selectable-button dimension-button active"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="14" height="14" rx="1" stroke="currentColor" stroke-width="2"></rect></svg>1:1</button>
+                        <button class="selectable-button dimension-button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="7" width="16" height="10" rx="1" stroke="currentColor" stroke-width="2"></rect></svg>16:9</button>
+                        <button class="selectable-button dimension-button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="14" height="14" rx="1" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"></rect></svg>Custom</button>
+                     </div>
+                      <div class="button-group grid-3">
+                        <button class="selectable-button size-button"><span class="size-label">Small</span> <span class="size-dimensions">1024x1024</span></button>
+                        <button class="selectable-button size-button active"><span class="size-label">Medium</span> <span class="size-dimensions">1200x1200</span></button>
+                        <button class="selectable-button size-button"><span class="size-label">Large <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><use href="#diamond-grad"></use></svg></span> <span class="size-dimensions">1440x1440</span></button>
+                      </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Number of images <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: var(--text-secondary);"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                    <div class="button-group grid-5">
+                        <button class="selectable-button">1</button>
+                        <button class="selectable-button">2</button>
+                        <button class="selectable-button">3</button>
+                        <button class="selectable-button active">4</button>
+                        <button class="dropdown-button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg></button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section private-mode">
+                     <div class="private-mode-label">Private Mode <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: var(--text-secondary);"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                     <div style="display: flex; align-items: center; gap: 0.5rem;">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><use href="#diamond-grad"></use></svg>
+                       <label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label>
+                     </div>
+                </div>
+
+                <div class="collapsible-section">
+                    <button class="collapsible-header">
+                        <span>Add to Collection</span>
+                        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </button>
+                    <div class="collapsible-content"><p>Conteúdo da coleção aqui...</p></div>
+                </div>
+                <div class="collapsible-section">
+                    <button class="collapsible-header">
+                        <span>Advanced Settings</span>
+                        <svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </button>
+                    <div class="collapsible-content"><p>Configurações avançadas aqui...</p></div>
+                </div>
+
+                <div class="reset-button-container">
+                    <button class="reset-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M4 4l16 16"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 4h5v5"></path><path stroke-linecap="round" stroke-linejoin="round" d="M20 4L9 15"></path></svg>
+                        <span>Reset to Defaults</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+                <div class="main-content-inner">
+                    <div class="prompt-form">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--text-secondary);"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path></svg>
+                        <input type="text" placeholder="Type a prompt...">
+                        <button class="generate-button">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"></path></svg>
+                             <span>Generate</span>
+                             <span class="cost">46</span>
+                        </button>
+                    </div>
+
+                    <div class="content-controls">
+                        <div class="tabs">
+                             <button class="tab-button active"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path></svg> Image</button>
+                             <button class="tab-button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 001.553.832l3-2a1 1 0 000-1.664l-3-2z"></path></svg> Video</button>
+                             <button class="tab-button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 4a1 1 0 000 2h6a1 1 0 100-2H7zm1 4a1 1 0 011 1v1.414l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 111.414-1.414L8 10.414V9a1 1 0 011-1z" clip-rule="evenodd"></path></svg> Flow State</button>
+                        </div>
+                    </div>
+
+                    <div class="promo-banner">
+                        <div class="promo-banner-text">
+                            <span class="icon">⚡️</span>
+                            <p>You are currently on a free plan. <strong>Bring your images to life</strong> - Create videos with Motion, Veo, and Kling models!</p>
+                        </div>
+                        <button class="upgrade-button">Upgrade</button>
+                    </div>
+
+                    <h3 class="date-header">Monday, 10 February 2025</h3>
+
+                    <div class="image-grid">
+                        <div class="image-card">
+                            <img src="" alt="A 16K ultra-high-resolution 3D-rendered animation-style image of a flying Aedes aegypti...">
+                        </div>
+                        <div class="image-card">
+                            <img src="" alt="Closeup of a mosquito on a textured surface, dramatic lighting.">
+                        </div>
+                        <div class="image-card">
+                            <img src="" alt="A mosquito in flight, dark background, cinematic feel.">
+                        </div>
+                        <div class="image-card">
+                           <img src="" alt="Abstract interpretation of a mosquito, vibrant colors.">
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <button class="fab-button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--text-white);"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+    </button>
+    
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <linearGradient id="diamond-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#C084FC;stop-opacity:1"></stop>
+                <stop offset="100%" style="stop-color:#EC4899;stop-opacity:1"></stop>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // --- Button Group Handler ---
+        const buttonGroups = document.querySelectorAll('.button-group');
+        buttonGroups.forEach(group => {
+            group.addEventListener('click', (e) => {
+                const button = e.target.closest('.selectable-button');
+                if (!button) return;
+
+                // Deselect other buttons in the same group
+                const buttonsInGroup = group.querySelectorAll('.selectable-button');
+                buttonsInGroup.forEach(btn => btn.classList.remove('active'));
+
+                // Select the clicked button
+                button.classList.add('active');
+            });
+        });
+
+        // --- Collapsible Sections Handler ---
+        const collapsibleHeaders = document.querySelectorAll('.collapsible-header');
+        collapsibleHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                header.classList.toggle('open');
+                content.classList.toggle('open');
+            });
+        });
+      });
+    </script>
+</body>
+</html>

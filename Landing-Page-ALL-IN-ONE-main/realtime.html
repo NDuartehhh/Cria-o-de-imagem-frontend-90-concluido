@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Realtime Canvas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #ff79c6, #bd93f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background-image: linear-gradient(to right, #f871b5, #a855f7);
+        }
+        .slider-track {
+            background: linear-gradient(to right, #f871b5, #a855f7);
+        }
+        .slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            margin-top: -6px; /* Adjust to center */
+        }
+        .slider-thumb::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+     <link rel="preconnect" href="https://rsms.me/">
+     <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+</head>
+<body class="bg-[#101014] text-gray-300 antialiased overflow-hidden">
+    <div id="root" class="flex flex-col h-screen">
+        <!-- Header -->
+        <header class="flex items-center justify-between p-3 border-b border-gray-800 flex-shrink-0">
+            <button class="flex items-center space-x-2 text-sm hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Exit the editor</span>
+            </button>
+            <div class="text-center">
+                <h1 class="text-base font-semibold text-white">Gemini AI <span class="gradient-text">Realtime Canvas</span></h1>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button class="flex items-center space-x-2 px-3 py-1.5 text-sm bg-gray-800 rounded-md hover:bg-gray-700 transition-colors border border-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                    <span>Instant Refine</span>
+                </button>
+                <button class="flex items-center space-x-2 px-3 py-1.5 text-sm bg-gray-800 rounded-md hover:bg-gray-700 transition-colors border border-gray-700">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                    </svg>
+                    <span>Upscale Image</span>
+                </button>
+                <button class="p-2 bg-gray-800 rounded-md hover:bg-gray-700 transition-colors border border-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0L8.21 5.15c-.5.38-1.07.64-1.68.74l-2.01.28c-1.64.23-2.3 2.11-1.06 3.28l1.45 1.45c.3.3.46.75.38 1.18l-.34 1.99c-.28 1.63 1.37 2.93 2.88 2.17l1.8-.95c.55-.29 1.2-.29 1.75 0l1.8.95c1.51.76 3.16-.54 2.88-2.17l-.34-1.99a1.19 1.19 0 01.38-1.18l1.45-1.45c1.24-1.17.58-3.05-1.06-3.28l-2.01-.28a1.192 1.192 0 01-1.68-.74l-.3-1.98zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+                <button class="p-2 bg-gray-800 rounded-md hover:bg-gray-700 transition-colors border border-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="flex flex-1 overflow-hidden">
+            <!-- Left Toolbar -->
+            <aside class="flex flex-col items-center p-3 space-y-4 bg-[#18181c] border-r border-gray-800">
+                <div class="space-y-2">
+                     <button class="p-2.5 rounded-lg bg-gray-700/50 text-gray-300 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </button>
+                    <button class="p-2.5 rounded-lg hover:bg-gray-700/50 text-gray-400 hover:text-gray-300 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </button>
+                    <button class="p-2.5 rounded-lg hover:bg-gray-700/50 text-gray-400 hover:text-gray-300 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
+                        </svg>
+                    </button>
+                    <button class="p-2.5 rounded-lg bg-gradient-to-br from-pink-500 to-purple-600 text-white shadow-lg transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="flex flex-col items-center space-y-4 pt-4 border-t border-gray-700/50">
+                    <div class="w-8 h-8 rounded-full bg-blue-500 border-2 border-white cursor-pointer"></div>
+                    <div class="flex flex-col items-center space-y-1">
+                        <input type="range" min="1" max="100" value="30" class="w-20 h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer slider-thumb" style="writing-mode: vertical-lr; direction: rtl;">
+                        <span class="text-xs text-gray-400">30</span>
+                    </div>
+                </div>
+
+                <div class="flex-grow"></div>
+
+                <div class="space-y-2">
+                    <button class="p-2.5 rounded-lg hover:bg-gray-700/50 text-gray-400 hover:text-gray-300 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </button>
+                     <button class="p-2.5 rounded-lg hover:bg-gray-700/50 text-gray-400 hover:text-gray-300 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                    </button>
+                    <button class="p-2.5 rounded-lg hover:bg-gray-700/50 text-gray-400 hover:text-gray-300 transition-colors">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </button>
+                     <button class="p-2.5 rounded-lg hover:bg-gray-700/50 text-red-500 hover:text-red-400 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                </div>
+            </aside>
+            
+            <!-- Canvas and Output -->
+            <main class="flex-1 flex flex-col p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-6 flex-1">
+                    <!-- Left Panel: Input Canvas -->
+                    <div class="flex flex-col">
+                        <div class="flex items-center mb-4 space-x-2">
+                           <button class="px-5 py-2 text-sm font-semibold text-white rounded-lg gradient-bg">Draw</button>
+                           <button class="px-5 py-2 text-sm font-semibold text-gray-400 bg-[#212128] rounded-lg hover:bg-gray-700/50 transition-colors">Inpaint</button>
+                        </div>
+                        <div class="flex-1 bg-black rounded-lg border border-purple-500/30 flex items-center justify-center">
+                            <p class="text-gray-500">Start drawing here</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Output -->
+                    <div class="flex flex-col">
+                        <div class="flex items-center justify-end mb-4">
+                            <button class="flex items-center space-x-2 px-3 py-2 text-sm bg-[#212128] rounded-lg hover:bg-gray-700/50 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm0-2a6 6 0 100-12 6 6 0 000 12z" />
+                                </svg>
+                                <span>Output to Input</span>
+                            </button>
+                        </div>
+                        <div class="flex-1 bg-black rounded-lg flex items-center justify-center">
+                           <svg width="150" height="150" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" class="opacity-20">
+                                <g clip-path="url(#clip0_105_2)">
+                                <path d="M128 240C190.981 240 240 190.981 240 128C240 65.0192 190.981 16 128 16C65.0192 16 16 65.0192 16 128C16 190.981 65.0192 240 128 240Z" stroke="#8F8F8F" stroke-width="12" stroke-miterlimit="10"/>
+                                <path d="M128 216C177.748 216 216 177.748 216 128C216 78.2517 177.748 40 128 40C78.2517 40 40 78.2517 40 128C40 177.748 78.2517 216 128 216Z" stroke="#8F8F8F" stroke-width="8" stroke-miterlimit="10"/>
+                                <path d="M174.4 78.4L152 113.6V64L104 64V113.6L81.6 78.4L40 128L81.6 177.6L104 142.4V192H152V142.4L174.4 177.6L216 128L174.4 78.4Z" stroke="#8F8F8F" stroke-width="8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M107.5 128C107.5 139.317 116.683 148.5 128 148.5C139.317 148.5 148.5 139.317 148.5 128C148.5 116.683 139.317 107.5 128 107.5C116.683 107.5 107.5 116.683 107.5 128Z" fill="#8F8F8F"/>
+                                <path d="M128 112L144 144H112L128 112Z" fill="#8F8F8F"/>
+                                <path d="M104 64L152 64" stroke="#8F8F8F" stroke-width="8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M128 40L128 16" stroke="#8F8F8F" stroke-width="8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M185.6 70.4L196.8 59.2" stroke="#8F8F8F" stroke-width="8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M216 128L240 128" stroke="#8F8F8F" stroke-width="8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M185.6 185.6L196.8 196.8" stroke="#8F8F8F" stroke-width="8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M128 216V240" stroke="#8F8F8F" stroke-width="8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M70.4 185.6L59.2 196.8" stroke="#8F8F8F" stroke-width="8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M40 128H16" stroke="#8F8F8F" stroke-width="8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M70.4 70.4L59.2 59.2" stroke="#8F8F8F" stroke-width="8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+                                <defs>
+                                <clipPath id="clip0_105_2">
+                                <rect width="256" height="256" fill="white"/>
+                                </clipPath>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Control Bar -->
+                <div class="flex-shrink-0 bg-[#1e1e24] p-3 rounded-lg flex items-center space-x-4 border border-gray-700/50">
+                    <button class="p-2.5 bg-[#2a2a33] rounded-md hover:bg-gray-700 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M5 4a1 1 0 00-2 0v7.268a2 2 0 000 3.464V16a1 1 0 102 0v-1.268a2 2 0 000-3.464V4zM11 4a1 1 0 10-2 0v1.268a2 2 0 000 3.464V16a1 1 0 102 0V8.732a2 2 0 000-3.464V4zM16 3a1 1 0 011 1v7.268a2 2 0 010 3.464V16a1 1 0 11-2 0v-1.268a2 2 0 010-3.464V4a1 1 0 011-1z" />
+                        </svg>
+                    </button>
+                    <input type="text" placeholder="Type a prompt..." class="flex-1 bg-transparent focus:outline-none text-sm placeholder-gray-500">
+                    
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs text-gray-400 whitespace-nowrap">Creativity Strength</span>
+                        <div class="w-32 h-2 rounded-full slider-track relative">
+                             <input type="range" min="0" max="1" step="0.01" value="0.75" class="w-full h-full opacity-0 cursor-pointer absolute">
+                             <div class="w-4 h-4 bg-white rounded-full absolute top-1/2 -translate-y-1/2" style="left: 75%;"></div>
+                        </div>
+                        <span class="text-sm font-mono bg-[#2a2a33] px-2 py-0.5 rounded">0.75</span>
+                    </div>
+
+                    <div class="h-6 border-l border-gray-700"></div>
+
+                    <button class="flex items-center space-x-2 px-3 py-1.5 text-sm bg-[#2a2a33] rounded-md hover:bg-gray-700 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                        <span>Dynamic</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    
+                    <button class="flex items-center space-x-2 px-3 py-1.5 text-sm font-semibold text-white rounded-md gradient-bg">
+                        <span>Interactive</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Floating Action Button -->
+        <div class="absolute bottom-4 right-4">
+            <button class="w-12 h-12 rounded-full bg-purple-600 hover:bg-purple-700 flex items-center justify-center text-white shadow-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</body>
+</html>

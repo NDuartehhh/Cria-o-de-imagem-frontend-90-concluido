@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leonardo.Ai Plans</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212;
+            color: #FFFFFF;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #D489FF, #8E59FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-button {
+            background: linear-gradient(90deg, #D489FF, #8E59FF);
+            transition: opacity 0.3s;
+        }
+        .gradient-button:hover {
+            opacity: 0.9;
+        }
+        .best-offer {
+            background: linear-gradient(90deg, #D489FF, #8E59FF);
+        }
+        .plan-card {
+            background-color: #1a1a1a;
+            border: 1px solid #2d2d2d;
+        }
+        .faq-item {
+            border-bottom: 1px solid #2d2d2d;
+        }
+        .faq-question svg {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.open .faq-question svg {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1.5rem;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 500px; /* Adjust as needed */
+            padding: 0 1.5rem 1.5rem;
+        }
+        .comparison-table .plan-header {
+            background-color: #212121;
+        }
+    </style>
+</head>
+<body class="bg-[#121212]">
+    <div class="min-h-screen text-white">
+        <!-- Header Section -->
+        <header class="py-12 px-4 md:px-8">
+            <div class="text-center max-w-4xl mx-auto">
+                 <a href="#" class="absolute top-8 left-8 text-gray-400 hover:text-white transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </a>
+                <h1 class="text-4xl md:text-5xl font-bold">Unlock the power of <img src="https://img.playbook.com/J33T3a-qgDtpM5mbN4Py-s5n6yrk48hGv_rk8j52c1k/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzBlMmE1Yjkx/LTlmMjUtNDJkMC04/Y2VjLTU4NTEyNmFh/N2Q1Yg" alt="Leonardo.Ai" class="inline h-10 md:h-12 -mb-2"></h1>
+                <p class="text-gray-400 mt-4">One subscription, all platforms
+                    <svg class="inline h-5 w-5 mx-1" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 3.4C14.8.6 10.2.6 7.4 3.4L6.2 4.6l1.2 1.2 1-1c2-2 5.3-2 7.4 0l1.2 1.2 1.2-1.2-1.2-1.2zM21 9.4l-1.2-1.2-5.4 5.4 1.2 1.2c2-2 2.1-5.4.2-7.4zM3 9.4c-1.8 2-1.8 5.4.2 7.4l1.2 1.2 5.4-5.4L8.6 8.2 3 9.4zm9 10.6c-2.8 2.8-7.4 2.8-10.2 0L0 18.2l1.2-1.2 1 1c2 2 5.3 2 7.4 0l1.2-1.2 1.2 1.2-1.2 1.2zm10.2 0l-1.8-1.8c2.8-2.8 2.8-7.4 0-10.2L24 6.2l-1.2 1.2-1-1c-2-2-5.3-2-7.4 0l-1.2 1.2-1.2-1.2 1.2-1.2c2.8-2.8 7.4-2.8 10.2 0l1.8 1.8z"></path></svg>
+                    <svg class="inline h-5 w-5 mx-1" viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 4.4C17.5 2.6 14.8 2 12 2c-2.4 0-4.7.9-6.5 2.6L12 11.2 19.3 4.4zM21.2 21.2c-2.2-2.2-3.4-5-3.4-7.9v-3L12 16.3l-5.8-6V10c0 2.9-1.2 5.8-3.4 7.9L0 24h24l-2.8-2.8z"></path></svg>
+                </p>
+                <div class="mt-8 flex justify-center items-center space-x-4">
+                    <span class="text-gray-400">Pay Yearly</span>
+                    <button class="bg-gray-700 rounded-full w-12 h-6 flex items-center p-1">
+                        <span class="bg-white rounded-full w-4 h-4 block"></span>
+                    </button>
+                    <span class="text-white">Pay Monthly</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Pricing Cards Section -->
+        <main class="px-4 md:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 max-w-screen-2xl mx-auto">
+                <!-- Free Plan -->
+                <div class="plan-card rounded-lg p-6 flex flex-col">
+                    <h3 class="text-2xl font-semibold">Free</h3>
+                    <p class="text-4xl font-bold mt-4">$0 <span class="text-lg font-normal text-gray-400">/month</span></p>
+                    <p class="text-gray-400 mt-1">Forever</p>
+                    <p class="mt-6 text-gray-300">Perfect for</p>
+                    <p>Casual creators who want to explore AI art</p>
+                    <ul class="space-y-4 mt-6 flex-grow">
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>150 Fast Tokens daily for quick creations</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>All images are public</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Use Presets for easy image creation</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Basic quality settings</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>1 personal collection</span></li>
+                    </ul>
+                </div>
+                <!-- Apprentice Plan -->
+                <div class="plan-card rounded-lg p-6 flex flex-col">
+                    <h3 class="text-2xl font-semibold">Apprentice</h3>
+                    <p class="text-4xl font-bold mt-4">$12 <span class="text-lg font-normal text-gray-400">/month</span></p>
+                    <p class="text-gray-400 mt-1">ex. tax</p>
+                    <a href="#" class="gradient-button mt-6 text-white font-semibold py-3 px-6 rounded-lg text-center">Subscribe</a>
+                    <p class="mt-6 text-gray-300">Perfect for</p>
+                    <p>Hobbyists and enthusiasts who create regularly</p>
+                    <ul class="space-y-4 mt-6 flex-grow">
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>8,500 Fast Tokens Monthly</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Private creations - only you decide who sees your work</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>25,500 Token bank for peak creativity</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Ability to train 10 personal AI models</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Unlimited collections - organize all your creations</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Run 2 generations simultaneously</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Purchase and use Top-up Tokens</span></li>
+                    </ul>
+                </div>
+                <!-- Artisan Plan -->
+                <div class="plan-card rounded-lg p-6 flex flex-col border-2 border-purple-500 relative">
+                    <div class="best-offer absolute -top-4 left-1/2 -translate-x-1/2 text-sm font-semibold px-4 py-1 rounded-full">Best Offer</div>
+                    <h3 class="text-2xl font-semibold">Artisan</h3>
+                    <p class="text-4xl font-bold mt-4"><span class="text-gray-500 line-through mr-2">$30</span> $24 <span class="text-lg font-normal text-gray-400">/month</span></p>
+                    <p class="text-gray-400 mt-1">ex. tax</p>
+                    <a href="#" class="gradient-button mt-6 text-white font-semibold py-3 px-6 rounded-lg text-center">Subscribe</a>
+                    <p class="mt-6 text-gray-300">Perfect for</p>
+                    <p>Semi-professionals and active creators who need more output</p>
+                    <ul class="space-y-4 mt-6 flex-grow">
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>25,000 Fast Tokens Monthly</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Unlimited Image Generation at a relaxed pace*</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Unlimited Generation excludes Flow State, GPT-1, Flux Kontast, Ideogram, Nano Banana and Flux Kontast Max</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>75,000 Token bank for serious projects</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Ability to train 20 personal AI models</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Run 3 generations simultaneously</span></li>
+                    </ul>
+                </div>
+                <!-- Maestro Plan -->
+                <div class="plan-card rounded-lg p-6 flex flex-col">
+                    <h3 class="text-2xl font-semibold">Maestro Unlimited</h3>
+                    <p class="text-4xl font-bold mt-4"><span class="text-gray-500 line-through mr-2">$60</span> $48 <span class="text-lg font-normal text-gray-400">/month</span></p>
+                    <p class="text-gray-400 mt-1">ex. tax</p>
+                    <a href="#" class="gradient-button mt-6 text-white font-semibold py-3 px-6 rounded-lg text-center">Subscribe</a>
+                    <p class="mt-6 text-gray-300">Perfect for</p>
+                    <p>Professional creators, small businesses, and content producers</p>
+                    <ul class="space-y-4 mt-6 flex-grow">
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>60,000 Fast Tokens Monthly</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Unlimited Video Generation at a relaxed pace*</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>180,000 Token Bank for demanding projects</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Ability to train 50 personal AI models</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Unlimited Ultra generations*</span></li>
+                    </ul>
+                </div>
+                <!-- Teams Plan -->
+                <div class="plan-card rounded-lg p-6 flex flex-col">
+                    <h3 class="text-2xl font-semibold">Leonardo for Teams</h3>
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-purple-400 mx-auto my-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.122-1.28-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.653.122-1.28.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <a href="#" class="border border-gray-600 hover:border-white transition mt-6 text-white font-semibold py-3 px-6 rounded-lg text-center">Get Started Now</a>
+                    <p class="mt-6 text-gray-300">Perfect for</p>
+                    <p>Design teams, studios, agencies, and businesses</p>
+                    <ul class="space-y-4 mt-6 flex-grow">
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Shared Fast Tokens pool</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Priority customer support</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Enterprise-grade security & IP protection</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Team collections & shared workspaces</span></li>
+                        <li class="flex items-start"><svg class="w-5 h-5 text-purple-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Centralized billing & management</span></li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <!-- Disclaimer Section -->
+        <section class="max-w-screen-2xl mx-auto px-4 md:px-8 py-8">
+            <div class="bg-[#1a1a1a] p-4 rounded-lg text-sm text-gray-400">
+                <p>* Unlimited relaxed generations applies only to image generation and video generation using Leonardo-hosted models. It does not include Flow State generations or Third-party models that are not hosted on our infrastructure, including but not limited to: GPT-Image-1, Flux.1 Kontast, Ideogram 3.0, Nano Banana, Flux Kontast Max, Veo 3, Kling 2.1 Pro. Concurrency and queuing of relaxed generations may be throttled from time-to-time based on demand to ensure fair and equitable access and stability for other users.</p>
+            </div>
+        </section>
+
+        <!-- Comparison Table Section -->
+        <section class="max-w-screen-2xl mx-auto px-4 md:px-8 py-12 comparison-table">
+            <div class="grid grid-cols-5 text-center items-end">
+                 <h2 class="text-3xl font-bold text-left col-span-5 mb-8">Compare all benefits</h2>
+                 <div></div>
+                 <div class="plan-header p-4 rounded-t-lg"><p class="font-semibold">Free</p></div>
+                 <div class="plan-header p-4 rounded-t-lg"><p class="font-semibold">Apprentice</p></div>
+                 <div class="plan-header p-4 rounded-t-lg"><p class="font-semibold">Artisan</p></div>
+                 <div class="plan-header p-4 rounded-t-lg"><p class="font-semibold">Maestro</p></div>
+                 <div class="plan-header p-4 rounded-t-lg"><p class="font-semibold">Teams Plan</p></div>
+            </div>
+            
+            <div class="grid grid-cols-5 text-center text-sm items-center border-b border-gray-800">
+                 <div></div>
+                 <div class="py-4"></div>
+                 <div class="py-4"><a href="#" class="gradient-button text-white font-semibold py-2 px-5 rounded-lg text-center">Subscribe</a></div>
+                 <div class="py-4"><a href="#" class="gradient-button text-white font-semibold py-2 px-5 rounded-lg text-center">Subscribe</a></div>
+                 <div class="py-4"><a href="#" class="gradient-button text-white font-semibold py-2 px-5 rounded-lg text-center">Subscribe</a></div>
+                 <div class="py-4"><a href="#" class="border border-gray-600 hover:border-white transition font-semibold py-2 px-5 rounded-lg text-center">Get started now</a></div>
+            </div>
+
+            <!-- Generation Power -->
+            <div class="text-left font-bold py-4 pl-4 text-lg border-b border-gray-800">
+                 <svg class="inline w-5 h-5 mr-2 -mt-1" fill="currentColor" viewBox="0 0 20 20"><path d="M11.91 2.57a1.5 1.5 0 00-1.82 0L3 9.39V17a1 1 0 001 1h5a1 1 0 001-1v-2.58l3.91-3.92a1.5 1.5 0 000-2.12zM8.5 14.5V17h-3v-2.5a.5.5 0 01.15-.35l3-3a.5.5 0 01.7 0l-3 3a.5.5 0 01-.15.35z"></path></svg>
+                Generation Power
+            </div>
+            <div class="grid grid-cols-5 text-center text-sm items-center border-b border-gray-800 py-3">
+                <div class="text-left pl-4 text-gray-300">Fast Tokens</div>
+                <div>150 Fast Tokens Daily</div>
+                <div>8,500 Fast Tokens Monthly</div>
+                <div>25,000 Fast Tokens Monthly</div>
+                <div>60,000 Fast Tokens Monthly</div>
+                <div>Shared Fast Tokens among All Team Members</div>
+            </div>
+             <div class="grid grid-cols-5 text-center text-sm items-center border-b border-gray-800 py-3">
+                <div class="text-left pl-4 text-gray-300">Token Rollover</div>
+                <div class="text-red-500 text-lg">✗</div>
+                <div>Unused tokens rollover up to 25,500</div>
+                <div>Unused tokens rollover up to 75,000</div>
+                <div>Unused tokens rollover up to 180,000</div>
+                <div>Shared Rollover Token Bank Capacity</div>
+            </div>
+             <div class="grid grid-cols-5 text-center text-sm items-center border-b border-gray-800 py-3">
+                <div class="text-left pl-4 text-gray-300">Top-up Tokens</div>
+                <div class="text-red-500 text-lg">✗</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div class="text-red-500 text-lg">✗</div>
+            </div>
+
+             <!-- More rows can be added here following the same structure -->
+            
+            <!-- Workflow & Management -->
+            <div class="text-left font-bold py-4 pl-4 text-lg border-b border-gray-800 mt-8">
+                 <svg class="inline w-5 h-5 mr-2 -mt-1" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v1H5V4zM5 7h10v9a2 2 0 01-2 2H7a2 2 0 01-2-2V7z"></path></svg>
+                Workflow & Management
+            </div>
+            <div class="grid grid-cols-5 text-center text-sm items-center border-b border-gray-800 py-3">
+                <div class="text-left pl-4 text-gray-300">Model Training</div>
+                <div class="text-red-500 text-lg">✗</div>
+                <div>Train up to 10 AI models</div>
+                <div>Train up to 20 AI models</div>
+                <div>Train up to 50 AI models</div>
+                <div>Leverage your IP with Shared Model Training</div>
+            </div>
+            <div class="grid grid-cols-5 text-center text-sm items-center border-b border-gray-800 py-3">
+                <div class="text-left pl-4 text-gray-300">Private Generations</div>
+                <div class="text-red-500 text-lg">✗</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div class="text-green-500 text-lg">✓</div>
+            </div>
+            <div class="grid grid-cols-5 text-center text-sm items-center border-b border-gray-800 py-3">
+                <div class="text-left pl-4 text-gray-300">Collections</div>
+                <div>Limited</div>
+                <div>Unlimited</div>
+                <div>Unlimited</div>
+                <div>Unlimited</div>
+                <div>Unlimited Shared Collections</div>
+            </div>
+
+            <!-- Creative Features -->
+            <div class="text-left font-bold py-4 pl-4 text-lg border-b border-gray-800 mt-8">
+                 <svg class="inline w-5 h-5 mr-2 -mt-1" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                Creative Features
+            </div>
+             <div class="grid grid-cols-5 text-center text-sm items-center border-b border-gray-800 py-3">
+                <div class="text-left pl-4 text-gray-300">Image Generation</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div>Unlimited*</div>
+                <div>Unlimited*</div>
+                <div>Unlimited*</div>
+            </div>
+             <div class="grid grid-cols-5 text-center text-sm items-center border-b border-gray-800 py-3">
+                <div class="text-left pl-4 text-gray-300">Video Generation</div>
+                <div class="text-red-500 text-lg">✗</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div>Unlimited*</div>
+                <div class="text-green-500 text-lg">✓</div>
+            </div>
+             <div class="grid grid-cols-5 text-center text-sm items-center border-b border-gray-800 py-3">
+                <div class="text-left pl-4 text-gray-300">Flow State</div>
+                <div>Limited</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div class="text-green-500 text-lg">✓</div>
+                <div class="text-green-500 text-lg">✓</div>
+            </div>
+            <!-- More rows can be added here -->
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="max-w-4xl mx-auto px-4 md:px-8 py-20">
+            <h2 class="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+            <div id="faq-container" class="space-y-4">
+                 <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>What makes Leonardo.Ai different?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>How do models work?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>Will I own the images I make?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>Tokens and Token Rollover at Leonardo.Ai</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>What happens if I run out of tokens in my paid plan?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                 <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>What is Token Rollover and How Does it Work?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>How do the "Unlimites" Plans and "Relaxed Generation" work?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                 <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>How does Unlimited Video Generation work?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                 <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>Why does Video use more tokens?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                 <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>Can I use my generated images for commercial projects?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                 <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>Can I change my plan later?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                 <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>Does the pricing include tax?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                 <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>Will I be able to use my plan for API access?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                 <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left py-4 text-lg">
+                        <span>Can I buy more tokens if I run out?</span>
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-answer"><p class="text-gray-300">Answer placeholder text.</p></div>
+                </div>
+                <!-- Add other FAQ items here -->
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const faqContainer = document.getElementById('faq-container');
+
+            faqContainer.addEventListener('click', function (e) {
+                const questionButton = e.target.closest('.faq-question');
+                if (questionButton) {
+                    const faqItem = questionButton.parentElement;
+                    
+                    // Close other open items
+                    const allItems = faqContainer.querySelectorAll('.faq-item');
+                    allItems.forEach(item => {
+                        if (item !== faqItem && item.classList.contains('open')) {
+                            item.classList.remove('open');
+                        }
+                    });
+
+                    // Toggle the clicked item
+                    faqItem.classList.toggle('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

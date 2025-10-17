@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Models & Training</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://rsms.me/">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <style>
+        :root {
+            font-family: 'Inter', sans-serif;
+            --bg-primary: #0B0B0F;
+            --bg-secondary: #121218;
+            --bg-tertiary: #1C1C22;
+            --border-color: #2A2A31;
+            --text-primary: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --text-tertiary: #6B7280;
+            --accent-gradient: linear-gradient(135deg, #C026D3, #7C3AED);
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        .sidebar-link.active, .sidebar-link:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        .sidebar-link.active {
+            font-weight: 600;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 10px; border: 2px solid var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+        .tab-link.active {
+            color: var(--text-primary);
+            border-bottom-color: #A855F7;
+        }
+        .btn-gradient-border {
+            border: 1px solid transparent;
+            background: linear-gradient(var(--bg-tertiary), var(--bg-tertiary)) padding-box,
+                        var(--accent-gradient) border-box;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased h-screen overflow-hidden">
+
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <aside class="w-64 flex-shrink-0 bg-secondary flex flex-col">
+            <div class="p-4">
+                <a href="#" class="flex items-center gap-2 font-semibold text-xl">
+                    <img src="https://img.playbook.com/g_SQM9zNX2TclpoqBP3n-4P2jT-2_0L2Gj-g6WmyVYI/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzI5M2MyNDEz/LWFkYWUtNDQxZC04/MDRjLTY2M2Y5NmE1/YjU1MQ" alt="Logo" class="h-8 w-8 rounded-full">
+                    Leonardo.<span class="text-fuchsia-500">Ai</span>
+                </a>
+            </div>
+
+            <div class="p-4">
+                <div class="p-2 border border-border-color rounded-lg flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-fuchsia-600 to-indigo-600 rounded-full flex items-center justify-center text-lg font-bold">U</div>
+                        <div>
+                            <p class="font-semibold text-sm">UXMaestroXR...</p>
+                        </div>
+                    </div>
+                    <button><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></button>
+                </div>
+                <div class="mt-2 flex items-center justify-between text-sm p-2">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-semibold text-purple-400">⚡ 150</span>
+                    </div>
+                    <button class="px-3 py-1 text-xs text-white rounded-full bg-gradient-to-r from-pink-500 to-purple-600 font-semibold">Upgrade</button>
+                </div>
+            </div>
+
+            <nav class="flex-1 px-2 space-y-1 overflow-y-auto">
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" /></svg>Home</a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>Library</a>
+                
+                <div class="pt-4 pb-2 px-3">
+                    <h3 class="text-xs font-semibold text-text-tertiary uppercase tracking-wider">AI Tools</h3>
+                </div>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" /></svg>Image</a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z" /></svg>Video</a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.38 5.62c.32-1.12-1.2-1.83-1.9-.89-1.39 1.88-2.56 3.99-3.46 6.19-.38.93.76 1.83 1.44 1.12 1.39-1.42 2.93-2.67 4.6-3.72.78-.5 1.03-1.63.32-2.7zM19 12c0-3.87-3.13-7-7-7s-7 3.13-7 7 3.13 7 7 7 7-3.13 7-7zm-7 5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>Flow State</a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M17.5 2.5a.5.5 0 0 0-.5-.5H3a.5.5 0 0 0-.5.5v15a.5.5 0 0 0 .5.5H17a.5.5 0 0 0 .5-.5v-15zM4 16.5V3.5h12v13H4zM6.25 5a.25.25 0 0 1 .25-.25h1.5a.25.25 0 0 1 .25.25v1.5a.25.25 0 0 1-.25.25h-1.5a.25.25 0 0 1-.25-.25v-1.5zm3 0a.25.25 0 0 1 .25-.25h1.5a.25.25 0 0 1 .25.25v1.5a.25.25 0 0 1-.25.25h-1.5a.25.25 0 0 1-.25-.25v-1.5zm3 0a.25.25 0 0 1 .25-.25h1.5a.25.25 0 0 1 .25.25v1.5a.25.25 0 0 1-.25.25h-1.5a.25.25 0 0 1-.25-.25v-1.5zm-6 3a.25.25 0 0 1 .25-.25h1.5a.25.25 0 0 1 .25.25v1.5a.25.25 0 0 1-.25.25h-1.5a.25.25 0 0 1-.25-.25v-1.5zm3 0a.25.25 0 0 1 .25-.25h1.5a.25.25 0 0 1 .25.25v1.5a.25.25 0 0 1-.25.25h-1.5a.25.25 0 0 1-.25-.25v-1.5zm3 0a.25.25 0 0 1 .25-.25h1.5a.25.25 0 0 1 .25.25v1.5a.25.25 0 0 1-.25.25h-1.5a.25.25 0 0 1-.25-.25v-1.5z"/></svg>Realtime Canvas</a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM14 11a1 1 0 011 1v1h1a1 1 0 110 2h-1v1a1 1 0 11-2 0v-1h-1a1 1 0 110-2h1v-1a1 1 0 011-1z" /></svg>Realtime Generation</a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H3zm0 2h14v8H3V6zm2 1a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1zm4 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1zm4 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1z" /></svg>Canvas Editor</a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10.75 3.5a.75.75 0 0 0-1.5 0v10.19l-2.47-2.47a.75.75 0 0 0-1.06 1.06l3.75 3.75a.75.75 0 0 0 1.06 0l3.75-3.75a.75.75 0 1 0-1.06-1.06l-2.47 2.47V3.5zM3.75 12a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75zm9.5 0a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75z" /></svg>Universal Upscaler</a>
+
+                <div class="pt-4 pb-2 px-3">
+                    <h3 class="text-xs font-semibold text-text-tertiary uppercase tracking-wider">Advanced</h3>
+                </div>
+                <a href="#" class="sidebar-link active flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="m9.06 3.03.13-.26a.5.5 0 0 1 .9 0l.13.26m-1.16 0L10 4.24l1.06-1.21.14-.26a.5.5 0 0 0-.9-.02L10 2.84l-.13-.27a.5.5 0 0 0-.9.02l.13.26zm-1.8 2.15.26-.13a.5.5 0 0 0 0-.9l-.26-.13m0 1.16L6.05 5 5.79 4.87a.5.5 0 0 0 0 .9L5.79 6zm2.15 1.8.13.26a.5.5 0 0 0 .9 0l.13-.26m-1.16 0L10 6.05l1.06 1.21.14.26a.5.5 0 0 0-.9.02L10 7.45l-.13.27a.5.5 0 0 0-.9-.02l.13-.26zm1.8-2.15-.26.13a.5.5 0 0 0 0 .9l.26.13m0-1.16L13.95 5l.26.13a.5.5 0 0 0 0-.9l-.26-.13zM10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-2a6 6 0 1 1 0-12 6 6 0 0 1 0 12zM9 9a1 1 0 1 1 2 0 1 1 0 0 1-2 0zm1-3a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-3 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-3 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Models & Training</a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4a1 1 0 00-2 0v7.268a2 2 0 000 3.464V16a1 1 0 102 0v-1.268a2 2 0 000-3.464V4zM11 4a1 1 0 10-2 0v1.268a2 2 0 000 3.464V16a1 1 0 102 0V8.732a2 2 0 000-3.464V4zM16 3a1 1 0 011 1v7.268a2 2 0 010 3.464V16a1 1 0 11-2 0v-1.268a2 2 0 010-3.464V4a1 1 0 011-1z" /></svg>Texture Generation <span class="text-xs bg-purple-600 text-white px-2 py-0.5 rounded-md font-semibold">Alpha</span></a>
+            
+                <div class="pt-4 pb-2 px-3"></div>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 011 1v1h1a1 1 0 110 2h-1v1a1 1 0 11-2 0V6h-1a1 1 0 010-2h1V3a1 1 0 011-1zm-1 6a1 1 0 011-1h1a1 1 0 110 2h-1a1 1 0 01-1-1zm1 3a1 1 0 00-1 1v1h-1a1 1 0 110 2h1v1a1 1 0 112 0v-1h1a1 1 0 110-2h-1v-1a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>What's New</a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>Premium Plans</a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414l3-3a1 1 0 011.414 0zm8 8a1 1 0 01-1.414 0l-3-3a1 1 0 011.414-1.414l3 3a1 1 0 010 1.414z" clip-rule="evenodd" /></svg>API Access</a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-text-secondary"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0L7.86 5.89c-.33.14-.67.24-1.01.31L4.1 6.8c-1.63.25-2.28 2.19-1.04 3.29l2.1 1.95c.25.23.42.54.49.88l-.59 2.75c-.41 1.6.93 2.8 2.36 2.05l2.4-1.32c.3-.17.66-.17.96 0l2.4 1.32c1.43.75 2.77-.45 2.36-2.05l-.59-2.75c.07-.34.24-.65.49-.88l2.1-1.95c1.24-1.1- .59-3.04-2.22-3.29l-2.74-.42c-.34-.07-.68-.17-1.01-.31l-.65-2.72zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" /></svg>Settings</a>
+                <a href="#" class="sidebar-link flex items-center justify-between px-3 py-2.5 rounded-md text-sm text-text-secondary">
+                    <span class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L9 9.61v5.07L2.94 11.93a1 1 0 10-1.88 1.14l7 4a1 1 0 00.788 0l7-4a1 1 0 00-1.88-1.14L11 14.68v-5.07l6.606-2.69a1 1 0 000-1.84l-7-3zM10 8.39L4.606 5.91 10 3.61l5.394 2.3z" /></svg>Learn</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                </a>
+                <a href="#" class="sidebar-link flex items-center justify-between px-3 py-2.5 rounded-md text-sm text-text-secondary">
+                    <span class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" /></svg>FAQ & Help</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                </a>
+            </nav>
+
+            <div class="p-4 mt-auto">
+                <div class="text-xs text-text-tertiary">
+                    <a href="#" class="hover:text-text-secondary">Terms</a> |
+                    <a href="#" class="hover:text-text-secondary">DMCA</a> |
+                    <a href="#" class="hover:text-text-secondary">Affiliates</a>
+                </div>
+                <div class="flex items-center space-x-3 mt-2 text-text-tertiary">
+                    <a href="#" class="hover:text-text-secondary"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.42a22.28 22.28 0 0 0-3.328-1.42.93.93 0 0 0-.62.09.84.84 0 0 0-.37.76c.07 1.25.56 4.35.56 4.35s-1.39-.64-2.53-1.09c-1.73-.7-2.92-.92-2.92-.92s-.83.14-1.66.6c-3.41 1.84-3.87 3.73-3.87 3.73s1.52.92 2.62 1.33c1.1.41 1.57.5 1.57.5s.19-1.1.37-1.93c-.69-.23-1.33-.5-1.33-.5s.18-.28.41-.41c1.2-.64 2.49-1.06 3.78-1.38a.94.94 0 0 1 .8.6c-.37 1.29-.78 3.1-78 3.1s.41.14 1.1.37c1.72.64 3.36 1.05 3.36 1.05s.46-1.93.83-3.78a.78.78 0 0 1 .4-.41c-1.38-.73-3.18-1.57-3.18-1.57s-.09.09-.18.23c.6.36 1.15.78 1.15.78s-.74-1.47-1.15-2.35a.26.26 0 0 1 .27-.3c.55.23 1.1.46 1.6.68a.38.38 0 0 0 .38-.15A20.9 20.9 0 0 0 20.137 5a.46.46 0 0 0 .18-.58z" /></svg></a>
+                    <a href="#" class="hover:text-text-secondary"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg></a>
+                    <a href="#" class="hover:text-text-secondary"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 16 16"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/></svg></a>
+                    <a href="#" class="hover:text-text-secondary"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89H8.314v-2.92h2.124V9.79c0-2.1 1.25-3.25 3.16-3.25.9.0 1.8.15 1.8.15v2.47h-1.26c-1.02 0-1.36.61-1.36 1.31v1.56h2.78l-.45 2.92h-2.33v7.05A10.007 10.007 0 0 0 22 12z" /></svg></a>
+                    <a href="#" class="hover:text-text-secondary"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.93 21.838c.34-.02.68-.05.98-.05 1.05 0 2.15.15 3.28.45 1.15.3 2.25.75 3.22 1.38.1.06.2.09.3.12.39.2.82.26 1.25.26.2 0 .4-.02.6-.08.4-.1.76-.32 1.02-.64.27-.32.4-.7.4-1.14 0-.5-.16-1-.48-1.52-.1-.17-.22-.33-.35-.51-.3-.42-.65-.83-1.02-1.25-.92-1-2-1.78-3.2-2.4C17.3 16 16.5 15.5 15.6 15c-.4-.22-.78-.5-1.12-.82a4.4 4.4 0 0 1-1.2-1.48c-.22-.4-.36-.8-.43-1.22-.07-.42-.07-.85-.02-1.3.06-.5.18-1 .4-1.48.2-.5.5-.95.88-1.35.38-.4.82-.75 1.3-1.02.8-.45 1.7-.7 2.6-.7.4 0 .78.04 1.15.12.5.1.98.26 1.42.5.3.15.6.32.87.5.34.22.5.6.5.95 0 .4-.14.75-.43.95-.28.2-.62.26-.95.2-.1-.02-.2-.05-.3-.08a3.1 3.1 0 0 0-2.4-1.12c-.55 0-1.08.13-1.52.4-.44.27-.8.62-1.08 1.05-.28.43-.45.92-.5 1.45-.02.2-.02.4-.02.6 0 .4.04.8.12 1.2.08.4.22.78.43 1.12.2.34.48.65.8.9.7.52 1.55.8 2.45.8h.2c.1 0 .2 0 .32.02.23.02.48.04.72.07.75.1 1.5.25 2.22.45.72.2 1.42.48 2.08.82.65.35 1.25.78 1.8 1.28.55.5.98 1.05 1.3 1.65.3.6.48 1.25.48 1.95 0 .7-.13 1.36-.4 1.98-.27.62-.65 1.2-1.12 1.7-.48.5-1.05.9-1.7 1.22-.65.32-1.4.5-2.2.55a5.2 5.2 0 0 1-2.02-.12 6.9 6.9 0 0 1-2.8-1.1c-.5-.28-1-.62-1.42-1a.86.86 0 0 0-1.1.1.86.86 0 0 0-.1 1.1c.45.42.95.8 1.5 1.15.8.5 1.65.9 2.58 1.2.92.3 1.9.45 2.9.45.8 0 1.6-.1 2.38-.3.8-.2 1.55-.5 2.22-.9.68-.4 1.28-.9 1.8-1.5.52-.6.92-1.3 1.2-2.1.28-.8.4-1.65.4-2.55 0-1.2-.3-2.3-.9-3.32-.6-1-1.45-1.85-2.5-2.52-1.08-.65-2.3-1.1-3.6-1.35a8.7 8.7 0 0 0-3.35-.4c-.5 0-1 .02-1.5.08-1.55.15-3.15.6-4.65 1.3-1.5.72-2.85 1.68-4.05 2.88A8.2 8.2 0 0 0 4.1 12.8c0 .7.1 1.38.32 2.02.22.65.55 1.25.98 1.8.42.55.95 1.02 1.55 1.42.6.4 1.28.7 2 1 .72.28 1.5.45 2.28.52.8.07 1.55.07 2.3-.02z" /></svg></a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="h-20 flex-shrink-0 bg-secondary flex items-end px-8 pb-0">
+                <div class="w-full flex justify-between items-center">
+                    <h1 class="text-2xl font-bold">
+                        <span class="bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">Models</span>
+                        <span class="text-text-primary">& Training</span>
+                    </h1>
+                    <nav class="flex items-center gap-6">
+                        <a href="#" class="tab-link active font-semibold text-text-secondary pb-3 border-b-2 border-transparent">Platform Models</a>
+                        <a href="#" class="tab-link font-semibold text-text-secondary pb-3 border-b-2 border-transparent">Your Models</a>
+                        <a href="#" class="tab-link font-semibold text-text-secondary pb-3 border-b-2 border-transparent">Your Elements</a>
+                        <a href="#" class="tab-link font-semibold text-text-secondary pb-3 border-b-2 border-transparent">Favorite Models</a>
+                        <a href="#" class="tab-link font-semibold text-text-secondary pb-3 border-b-2 border-transparent">Datasets</a>
+                        <a href="#" class="tab-link font-semibold text-text-secondary pb-3 border-b-2 border-transparent">Job Status</a>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto p-8 bg-primary">
+                <div class="flex items-center justify-between mb-6">
+                    <button class="px-4 py-2 text-sm font-semibold text-white rounded-lg bg-gradient-to-r from-pink-500 to-purple-600">Train New Model</button>
+                    <div class="flex items-center gap-4">
+                        <div class="relative w-64">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-text-secondary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
+                            <input type="text" placeholder="Search gallery" class="w-full bg-tertiary border border-border-color rounded-lg py-2 pl-10 pr-4 text-sm placeholder:text-text-secondary focus:ring-purple-500 focus:border-purple-500">
+                        </div>
+                        <button class="btn-gradient-border px-4 py-2 text-sm font-semibold text-white">Search</button>
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="text-text-secondary">Sort by:</span>
+                            <select class="bg-tertiary border border-border-color rounded-lg py-2 px-3 text-sm focus:ring-purple-500 focus:border-purple-500">
+                                <option>Newest - Oldest</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="text-text-secondary">Category:</span>
+                            <select class="bg-tertiary border border-border-color rounded-lg py-2 px-3 text-sm focus:ring-purple-500 focus:border-purple-500">
+                                <option>All</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6 gap-6">
+                    <!-- Model Cards -->
+                    <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/1G6KzSjOQYpBChgY-Qv_9V6jw-xM4i-u30f3zQJzGgY/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljL2YwOTk3YjYx/LWYwZDYtNDRkZC1i/MDk3LWUwMGU5M2Q0/MmYyOQ" alt="Lucid Origin" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">Lucid Origin</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">Your go-to model for vibrant, diverse imagery in HD output. Excellent prompt adherence and text rendering.</p>
+                            <div class="flex items-center mt-3 gap-2 text-xs text-text-secondary">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                Leonardo
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/PzXlM_yC8qjG-l9f1n8K2YjW8R5J9f9N6V8c8B7n4J8/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzU3M2JlZjY5/LWRlZDktNDI0Ny05/YzQ5LWM3ZjE4ODg5/ODBiMw" alt="FLUX.1 Kontext" class="w-full h-48 object-cover">
+                            <button class="absolute top-2 right-2 p-1.5 bg-black/50 rounded-md opacity-0 group-hover:opacity-100 transition-opacity"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg></button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">FLUX.1 Kontext</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">FLUX.1 Kontext is an Omni model by Black Forest Labs, built for precise, controllable image generation and editing</p>
+                            <div class="flex items-center mt-3 gap-2 text-xs text-text-secondary">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                Leonardo
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/A6mN4f_H1e5L0v9j3l6W7zR_k8f8g7g6J5H4D3E2R1o/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzM4Njc3NWU3/LWU5YzctNDU1MC1i/M2MyLWY1MTk5Mjk3/YTIwYg" alt="GPT-Image-1" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">GPT-Image-1</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">GPT-Image-1 is a new state-of-the-art image generation model by OpenAI</p>
+                            <div class="flex items-center mt-3 gap-2 text-xs text-text-secondary">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                Leonardo
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/tHq7v_j8w0K_J4l2h_T7g-F6F_H8d_X_Z_C3R_K9v6c/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzI1ZTAzYmEy/LTFkYjYtNDg5My1h/ZWI0LTU0YWM4MjI5/MGI5Yw" alt="Phoenix 1.0" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">Phoenix 1.0</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">Leonardo's proprietary foundational model, delivering exceptional prompt adherence and text rendering.</p>
+                            <div class="flex items-center mt-3 gap-2 text-xs text-text-secondary">
+                               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                Leonardo
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/K1L_y_v9J_z8f6t_x9b_X_W_R_L9r_Z_F_H_G_E_G_I_A/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzY1ZDA5MGUx/LWU5ZDYtNDEyZC05/NzFmLTEyNzkzNzEx/N2FjMA" alt="Flux Dev" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">Flux Dev</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">A specialized model built for developers. Great for rapid prototyping and creative iteration.</p>
+                            <div class="flex items-center mt-3 gap-2 text-xs text-text-secondary">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                Leonardo
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/c_b3g_V_F_C_g7h_G_D_Z_Y_p_T_R_n_W_t_Y_J_x_K_L_A_M/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzU4MGE0MmE3/LWM4YzUtNDU1NS05/OTRmLTQxMjc3OTc1/ZjU5YQ" alt="Lucid Realism" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">Lucid Realism</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">A high-speed model designed for efficient, quick outputs. Perfect for fast-paced projects without sacrificing quality.</p>
+                             <div class="flex items-center mt-3 gap-2 text-xs text-text-secondary">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                Leonardo
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/b-gW5tW9L5H3s5o_Q_Z_J_W_G_u_N_x_F_C_t_K_G_E_K_A/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzQ1MTU5YzY2/LWU1NjUtNDhlMi1h/MDlmLTYxNTU1OWU1/NzRhMQ" alt="Phoenix 0.9" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">Phoenix 0.9</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">Preview of our foundational model. Extreme prompt adherence and text rendering.</p>
+                            <div class="flex items-center mt-3 gap-2 text-xs text-text-secondary">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                Leonardo
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/P_k_Y_m_S_o_W_l_G_x_A_M_g_v_K_d_H_i_X_w_V_Q_y_L_A/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzI1ZTBiOTRk/LTk3ZmQtNGI5OC05/ZTk5LWRjN2VlZWY4/Yzc2Zg" alt="Flux Schnell" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">Flux Schnell</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">A high-speed model, designed for efficient, quick outputs. Perfect for fast-paced projects without sacrificing quality.</p>
+                            <div class="flex items-center mt-3 gap-2 text-xs text-text-secondary">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                Leonardo
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/k_I_m_A_C_g_W_x_D_p_R_g_F_e_N_k_H_v_X_g_Y_m_L_Q/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzIwYmI1MjE4/LTMxMjItNGVlZC1i/YzU0LWU0Y2M0MzU3/MjQyOA" alt="PhotoReal" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">PhotoReal</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">Leonardo PhotoReal is our latest innovation, a powerful pipeline designed to generate hyper-realistic photos and lifelike portraits.</p>
+                            <div class="flex items-center mt-3 gap-2 text-xs text-text-secondary">
+                               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                Leonardo
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/F_u_R_p_G_g_L_u_O_g_F_v_Y_p_Z_s_H_j_X_k_D_f_A_w_E/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljL2M3YmYxZGI2/LTY4YzQtNGU5MC04/NDMyLTljNzQ2OTYx/Mjg1Zg" alt="Nano Banana" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">Nano Banana</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">Fast model from Google (Gemini 2.5 Flash Image) for smart, context-aware edits and consistent, high-quality visuals.</p>
+                            <div class="flex items-center mt-3 gap-2 text-xs text-text-secondary">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                Leonardo
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/A_A_D_e_S_g_H_j_Z_r_O_k_E_q_C_x_W_m_P_f_A_g_F_M/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzQ1MTY0Nzg3/LTMwMDUtNGFkZS04/MWU4LWQ5Yjc3MDhm/ZjU5OQ" alt="Ideogram 3.0" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">Ideogram 3.0</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">Designed for accurate text rendering and polished, consistent image generation. Great for design and professional creative work.</p>
+                           <div class="flex items-center mt-3 gap-2 text-xs text-text-secondary">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                Leonardo
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-tertiary rounded-lg overflow-hidden group">
+                        <div class="relative">
+                            <img src="https://img.playbook.com/h-c-i-A-x-W-y-F-r-D-v-X-z-T-m-E-q-J-k-B-o-Y-g/Z3M6Ly9wbGF5Ym9v/ay1hc3NldHMtcHVi/bGljLzM0ZWRhYzVi/LTBiNjEtNDk2MC1h/NDQyLTk3OTIyMDkx/ZjkwMQ" alt="Leonardo Anime XL" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold">Leonardo Anime XL</h3>
+                            <p class="text-xs text-text-secondary mt-1 h-16">A new high-speed Anime-focused model that excels at a range of anime, illustrative, and CG styles.</p>
+                            <div class="flex items-center justify-between mt-3">
+                                <div class="flex items-center gap-2 text-xs text-text-secondary">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path></svg>
+                                    Leonardo
+                                </div>
+                                <span class="text-xs bg-purple-900/80 text-purple-300 px-2 py-0.5 rounded-md font-semibold">Alchemy V2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <button class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-full shadow-lg flex items-center justify-center text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+    </button>
+</body>
+</html>
